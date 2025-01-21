@@ -1,4 +1,3 @@
-
 sequenceDiagram
     participant Employee as کارمند انبار
     participant System as سیستم انبار
