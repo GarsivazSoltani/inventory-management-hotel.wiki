@@ -1,4 +1,3 @@
-ساختار:
 inventory-management-hotel/
 │
 ├── backend/               # بک‌اند (PHP و MySQL)
@@ -39,10 +38,14 @@ inventory-management-hotel/
 │   │   │   └── sample_data.sql        # داده‌های نمونه
 │   │   └── db_config.php             # پیکربندی پایگاه داده
 │   ├── tests/                # تست‌ها
-│   │   ├── InventoryTest.php         # تست‌های مربوط به موجودی
-│   │   ├── OrderTest.php             # تست‌های مربوط به سفارش‌ها
-│   │   └── ReportTest.php            # تست‌های مربوط به گزارش‌ها
+│   │   ├── unit/                    # تست‌های واحد
+│   │   │   ├── InventoryTest.php         # تست‌های موجودی
+│   │   │   ├── OrderTest.php             # تست‌های سفارش‌ها
+│   │   │   └── ReportTest.php            # تست‌های گزارش‌ها
+│   │   ├── integration/              # تست‌های یکپارچه‌سازی
+│   │   └── functional/               # تست‌های عملکردی
 │   ├── vendor/               # وابستگی‌های Composer (برای مدیریت پکیج‌های PHP)
+│   ├── .env                  # فایل محیطی (تنظیمات حساس)
 │   ├── README.md             # فایل مستندات اصلی پروژه
 │   ├── .gitignore            # فایل‌های نادیده گرفته شده در گیت
 │   └── index.php             # نقطه ورود اصلی پروژه
@@ -63,6 +66,7 @@ inventory-management-hotel/
 │   │       ├── orderApi.js      # API مربوط به سفارش‌ها
 │   │       └── reportApi.js     # API مربوط به گزارش‌ها
 │   ├── package.json           # وابستگی‌ها و تنظیمات React
+│   ├── .env                  # فایل محیطی برای تنظیمات فرانت‌اند
 │   └── .gitignore             # فایل‌های نادیده گرفته شده در گیت
 │
 ├── docker/                # فایل‌های مربوط به Docker
@@ -71,6 +75,14 @@ inventory-management-hotel/
 │   ├── frontend/             # داکر برای فرانت‌اند
 │   │   └── Dockerfile        # فایل Docker برای React
 │   ├── docker-compose.yml    # فایل داکر کمپوز برای راه‌اندازی همزمان بک‌اند و فرانت‌اند
-│   └── .dockerignore         # فایل‌های نادیده گرفته شده در داکر
+│   ├── .dockerignore         # فایل‌های نادیده گرفته شده در داکر
+│   └── .env                  # فایل محیطی برای تنظیمات داکر
+│
+├── ci/                    # فایل‌های CI/CD
+│   ├── github/               # تنظیمات GitHub Actions
+│   │   └── main.yml          # تنظیمات اصلی CI/CD
+│   ├── gitlab/               # تنظیمات GitLab CI
+│   │   └── .gitlab-ci.yml    # فایل اصلی CI/CD
+│   └── README.md             # مستندات مربوط به CI/CD
 │
 └── README.md               # مستندات نهایی پروژه
